@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Town Studio Service Refund Policy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #b45309;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      line-height: 1.8;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 60px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      background: var(--bg-card);
+      padding: 50px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .intro {
+      font-size: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    /* Refund table */
+    .refund-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .refund-table th, .refund-table td {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .refund-table th {
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .refund-table tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .badge-success {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-warning {
+      background-color: #fef9c3;
+      color: #a16207;
+    }
+
+    .badge-danger {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Alert box */
+    .alert-box {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 30px 0;
+      color: var(--warning-text);
+      font-size: 14.5px;
+    }
+
+    .alert-box h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Contact */
+    .contact-info {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .contact-info p {
+      margin: 6px 0;
+    }
+
+    .footer-date {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Service Refund Policy</h1>
+    <div class="subtitle">Guide to using Town Studio outsourcing services and withdrawing from a contract</div>
+
+    <p class="intro">
+      These terms set out the standards for refunds and contract withdrawal for the outsourced services, such as web/app development and design, and the hosting services provided by <strong>Town Studio</strong>. This policy complies with the Korea Fair Trade Commission's Digital Content User Protection Guidelines and standard industry practice.
+    </p>
+
+    <h2>1. Refund Policy for General Web/App Projects</h2>
+    <p>If the Client terminates the contract while the project is in progress due to a change of mind or the Client's own circumstances, the following refund rates apply according to the stage and process of the work.</p>
+    
+    <table class="refund-table">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Criteria and details</th>
+          <th style="width: 120px;">Refund rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Before work begins</strong></td>
+          <td>Before the planning meeting and before related analysis materials are delivered</td>
+          <td><span class="badge badge-success">100% refund</span></td>
+        </tr>
+        <tr>
+          <td><strong>Planning/architecture stage</strong></td>
+          <td>Requirements analysis and wireframes (screen specifications) in progress</td>
+          <td><span class="badge badge-warning">80% refund</span></td>
+        </tr>
+        <tr>
+          <td><strong>Design stage</strong></td>
+          <td>UI/UX drafts of main and sub pages in progress</td>
+          <td><span class="badge badge-warning">50% refund</span></td>
+        </tr>
+        <tr>
+          <td><strong>Development/implementation stage</strong></td>
+          <td>Markup (HTML/CSS) and back-end/front-end feature development in progress</td>
+          <td><span class="badge badge-warning">20% refund</span></td>
+        </tr>
+        <tr>
+          <td><strong>Development complete and inspection</strong></td>
+          <td>All features in the planning documents have been implemented, and feedback is being applied and final inspection is in progress</td>
+          <td><span class="badge badge-danger">No refund</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Policy for Short-Term and Prototype Work</h2>
+    <p>The refund policy for prototype/landing page services that have a short production period or are based on fixed templates is as follows.</p>
+    <ul>
+      <li><strong>Before work begins:</strong> 100% refund</li>
+      <li><strong>After work begins (draft/prototype production in progress):</strong> 50% refund</li>
+      <li><strong>After a first draft/design draft is delivered or the work is completed:</strong> no refund is possible due to the nature of the service.</li>
+    </ul>
+
+    <h2>3. Policy for Hosting and Maintenance Services</h2>
+    <p>The refund policy for early termination of hosting and server maintenance services contracted on a recurring payment or annual basis is as follows.</p>
+    <ul>
+      <li><strong>Before the service starts:</strong> full refund of 100% of the amount paid</li>
+      <li><strong>After the service starts (early termination):</strong> 
+        We deduct the charge for the days actually used, calculated on a daily basis, then subtract an <strong>early termination fee (10% of the remaining amount)</strong> from the remaining balance and refund the rest.
+        <div class="note" style="margin-top: 4px; font-size: 13px; color: var(--text-muted);">
+          ※ Refund formula: refund amount = amount paid - (days actually used × standard daily rate) - early termination fee (10% of the remaining amount)
+        </div>
+      </li>
+    </ul>
+
+    <div class="alert-box">
+      <h3>⚠️ Important notes when requesting a refund</h3>
+      <ul>
+        <li>As soon as a refund is completed, the copyright and right to use all interim deliverables provided by Town Studio (planning documents, design drafts, source code, etc.) revert to Town Studio.</li>
+        <li>If, after a refund, the deliverables are reproduced, distributed, used commercially or provided to another company without permission, legal action may be taken, including a claim for damages for <strong>violation of the Copyright Act</strong>.</li>
+        <li>If work is discontinued for reasons attributable to the developer (development delays, failure to perform the contract, etc.), the parties will, by agreement, fairly settle the contribution of the work done and the unperformed portion will be refunded 100%, or a full refund will be made according to the level mutually agreed.</li>
+      </ul>
+    </div>
+
+    <div class="contact-info">
+      <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 16px; font-weight: 700;">4. Refund Inquiries and Requests</h3>
+      <p>As a rule, refund requests are accepted in writing or by email. Please send your contract information and the reason for your refund request to the contact below, and a representative will contact you within 3 business days.</p>
+      <p style="margin-top: 16px;"><strong>Email:</strong> towndev@naver.com</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <div class="footer-date">
+      This refund policy was amended on <strong>June 18, 2026</strong> and takes effect immediately.
+    </div>
+  </div>
+</body>
+
+</html>
