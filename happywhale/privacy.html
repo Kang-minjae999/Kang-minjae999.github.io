@@ -31,7 +31,7 @@
       margin-bottom: 6px;
     }
     p { margin: 10px 0; }
-    ul { padding-left: 22px; margin: 8px 0; }
+    ul, ol { padding-left: 22px; margin: 8px 0; }
     li { margin: 4px 0; }
     table {
       width: 100%;
@@ -80,9 +80,10 @@
     <li>AI 기능 이용 횟수 기록(남용 방지용)</li>
     <li>개인화 알림 발송 이력, 주간·월간 감정 리포트</li>
     <li>앱 사용 기록, 기기 정보, 광고 식별자(Google Firebase 및 Google AdMob SDK를 통해 수집될 수 있음)</li>
+    <li>대략적인 지역(국가·도시 정도): Google Firebase가 접속한 IP 주소로 알아냅니다.</li>
   </ul>
 
-  <p>앱은 위치 정보, 연락처, 주민등록번호 등은 수집하지 않습니다.</p>
+  <p>앱은 GPS로 알아낸 정확한 위치, 연락처, 주민등록번호 등은 수집하지 않습니다.</p>
 
   <h3>라. 구독 결제</h3>
   <ul>
@@ -107,18 +108,20 @@
   <p>앱은 일부 기능에 Google의 Gemini API(유료 서비스)를 사용합니다. 감정 기록 관련 AI 기능은 이용자가 설정에서 <strong>'AI 마음 기록 사용'</strong>을 켠 경우에만 동작하며, 언제든지 끌 수 있습니다.</p>
   <ul>
     <li><strong>모아의 답변·AI 감정 일기·감정 리포트:</strong> 현재 메모, 감정 상태와 최근 14일의 감정 기록 일부가 Google Gemini API로 전송될 수 있습니다.</li>
-    <li><strong>음성 입력:</strong> 마이크로 말한 내용은 글로 변환하기 위해 Google Gemini API로 전송됩니다. 변환이 끝나면 음성 원본은 저장하지 않습니다.</li>
+    <li><strong>음성 입력:</strong> 마이크로 말한 내용은 글로 변환하기 위해 Google Gemini API로 전송됩니다. 음성 원본은 개발자의 서버에 저장하지 않습니다.</li>
     <li><strong>AI 알림 문구 생성:</strong> 이용자가 입력한 주제나 요청 문장이 Google Gemini API로 전송됩니다.</li>
     <li>첨부한 사진과 동영상은 AI 분석에 사용하지 않습니다.</li>
+    <li>Google은 Gemini API로 보낸 글·음성과 그 결과를 금지된 사용을 찾아 막으려고 55일 동안 보관합니다.</li>
     <li>Gemini API 유료 서비스 약관에 따라 Google은 이 데이터를 제품 개선이나 모델 학습에 사용하지 않습니다. 자세한 내용은 <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API 추가 서비스 약관</a>을 참고하세요.</li>
   </ul>
 
   <h2>4. 개인정보의 보유 및 이용 기간</h2>
   <ul>
-    <li>개인정보는 회원 탈퇴 또는 이용자가 삭제를 요청할 때까지 보관하며, 이후 지체 없이 파기합니다.</li>
-    <li>감정 기록을 삭제하거나 첨부를 제거하면 연결된 사진·동영상 파일도 함께 삭제됩니다.</li>
+    <li>개인정보는 이용자가 계정을 삭제하거나 삭제를 요청할 때까지 보관하며, 이후 지체 없이 파기합니다. 계정을 삭제한 뒤에도 남는 것은 <a href="#delete-account">10항</a>에 적었습니다.</li>
+    <li>감정 기록이나 알림을 삭제하거나 첨부를 제거하면 연결된 사진·동영상 파일도 함께 삭제됩니다.</li>
     <li>로그아웃하면 해당 기기의 푸시 알림 토큰이 삭제됩니다. 유효하지 않게 된 토큰은 자동으로 정리됩니다.</li>
-    <li>음성 입력 원본은 글로 변환한 뒤 바로 폐기하며 보관하지 않습니다.</li>
+    <li>음성 입력 원본은 글로 변환하는 데만 쓰고 개발자의 서버에 보관하지 않습니다. Google이 보관하는 기간은 3항에 적었습니다.</li>
+    <li>앱 사용 통계는 최대 14개월 동안 보관합니다.</li>
     <li>관계 법령에 따라 보관해야 하는 정보는 해당 법령이 정한 기간 동안 보관합니다.</li>
   </ul>
 
@@ -138,7 +141,7 @@
       <tr>
         <td>Google LLC (Firebase)</td>
         <td>로그인, 데이터 저장(Firestore, Storage), 서버 기능 실행, 푸시 알림 발송, 앱 사용 분석</td>
-        <td>계정 정보, 이용자가 입력한 정보, 첨부 파일, 기기 토큰, 앱 사용 기록</td>
+        <td>계정 정보, 이용자가 입력한 정보, 첨부 파일, 기기 토큰, 앱 사용 기록, 대략적인 지역</td>
         <td>대한민국(서울 리전) 및 미국 등</td>
       </tr>
       <tr>
@@ -173,7 +176,7 @@
       </tr>
     </table>
   </div>
-  <p>이전 시기와 방법: 해당 기능을 이용할 때 암호화된 네트워크(HTTPS)로 전송됩니다. 보유 기간은 각 업체의 정책 또는 위탁 계약 종료 시까지입니다. 국외 이전을 원하지 않으면 AI 기능을 끄거나 서비스 이용을 중단하고 탈퇴를 요청할 수 있습니다. 다만 이 경우 일부 기능을 이용할 수 없습니다.</p>
+  <p>이전 시기와 방법: 해당 기능을 이용할 때 암호화된 네트워크(HTTPS)로 전송됩니다. 보유 기간은 각 업체의 정책 또는 위탁 계약 종료 시까지입니다. 국외 이전을 원하지 않으면 AI 기능을 끄거나 서비스 이용을 중단하고 계정을 삭제할 수 있습니다. 다만 이 경우 일부 기능을 이용할 수 없습니다.</p>
 
   <h2>7. 앱 권한 안내</h2>
   <p>모든 권한은 해당 기능을 처음 쓸 때 요청하며, 허용하지 않아도 그 기능을 뺀 나머지 서비스는 이용할 수 있습니다.</p>
@@ -193,33 +196,66 @@
   <h2>9. 이용자의 권리와 행사 방법</h2>
   <ul>
     <li>앱에서 프로필, 알림, 감정 기록을 직접 보고 고치거나 삭제할 수 있습니다.</li>
-    <li><strong>설정 &gt; 감정 데이터 관리</strong>에서 감정 기록, 첨부 사진·동영상, AI 결과, 리포트, 개인화 설정, 기기 토큰, 알림 발송 이력을 한 번에 삭제할 수 있습니다. 이때 계정, 프로필, 직접 만든 알림은 유지됩니다.</li>
+    <li><strong>설정 &gt; 감정 데이터 관리</strong>에서 감정 기록, 첨부 사진·동영상, AI 결과, 리포트, 개인화 설정, 기기 토큰, 알림 발송 이력을 한 번에 삭제할 수 있습니다. 이때 계정, 프로필, 직접 만든 알림, 구독 상태는 유지됩니다.</li>
     <li>AI 기능 사용 동의는 설정에서 언제든지 끌 수 있습니다.</li>
-    <li>계정과 모든 데이터의 삭제(회원 탈퇴), 개인정보 열람·정정·처리 정지는 아래 문의처로 요청할 수 있으며, 확인 후 지체 없이 처리합니다.</li>
+    <li>계정과 모든 데이터는 <strong>설정 &gt; 계정 삭제</strong>에서 직접 삭제할 수 있습니다. 자세한 방법은 <a href="#delete-account">10항</a>에 적었습니다.</li>
+    <li>개인정보 열람·정정·처리 정지는 아래 문의처로 요청할 수 있으며, 본인 확인 후 지체 없이 처리합니다.</li>
   </ul>
 
-  <h2>10. 개인정보의 파기 절차 및 방법</h2>
+  <h2 id="delete-account">10. 계정과 데이터 삭제 방법</h2>
+  <p><strong>HappyWhale: Mood Diary &amp; AI</strong>(해피웨일, 개발자 town studio)의 계정과 데이터를 삭제하는 방법입니다. <a href="#delete-account-en">English</a></p>
+
+  <h3>가. 앱에서 삭제</h3>
+  <ol>
+    <li>앱의 <strong>설정</strong> 탭에서 맨 아래 <strong>계정 삭제</strong>를 누릅니다.</li>
+    <li>안내를 확인하고 <strong>삭제</strong>를 누른 뒤, 본인 확인을 위해 가입한 Google 또는 Apple 계정으로 한 번 더 로그인합니다.</li>
+    <li>계정과 데이터가 바로 삭제됩니다. 삭제한 정보는 되돌릴 수 없습니다.</li>
+  </ol>
+
+  <h3>나. 앱을 쓸 수 없을 때</h3>
+  <p>가입한 계정의 이메일 주소를 적어 <a href="mailto:towndev@naver.com">towndev@naver.com</a>으로 삭제를 요청해 주세요. 본인 확인 후 지체 없이 삭제하고 결과를 알려 드립니다.</p>
+
+  <h3>다. 계정은 두고 감정 데이터만 삭제</h3>
+  <p><strong>설정 &gt; 감정 데이터 관리</strong>에서 <strong>감정 관련 데이터 모두 삭제</strong>를 누릅니다. 삭제되는 정보와 유지되는 정보는 9항에 적었습니다.</p>
+
+  <h3>라. 계정을 삭제하면 지워지는 것과 남는 것</h3>
+  <ul>
+    <li><strong>바로 삭제되는 것:</strong> 로그인 계정(이름, 이메일 주소), 프로필, 감정 기록과 첨부한 사진·동영상, AI 결과와 리포트, 직접 만든 알림과 첨부한 이미지, 구독 상태와 무료 이용 날짜, 설정, 기기 토큰, 알림 발송 이력</li>
+    <li><strong>일정 기간 남는 것:</strong>
+      <ul>
+        <li>Google 서버의 백업에 있는 복사본: 최대 180일</li>
+        <li>AI 기능에 보낸 글·음성과 그 결과(Google이 금지된 사용을 막으려고 보관): 보낸 날부터 55일</li>
+        <li>앱 사용 통계: 최대 14개월</li>
+        <li>서버 작동 기록에 남은 계정 식별값: 30일</li>
+        <li>구매 기록과 계정 식별값: Apple·Google과 구독을 확인하는 RevenueCat이 각 회사의 정책과 관계 법령이 정한 기간 동안 보관합니다. 이메일로 요청하면 RevenueCat에도 삭제를 요청합니다.</li>
+      </ul>
+    </li>
+  </ul>
+  <p>계정을 삭제해도 구독은 자동으로 해지되지 않습니다. App Store 또는 Google Play의 구독 관리에서 따로 해지해 주세요.</p>
+
+  <h2>11. 개인정보의 파기 절차 및 방법</h2>
   <p>보유 기간이 끝났거나 처리 목적을 이루면 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 영구 삭제합니다.</p>
 
-  <h2>11. 개인정보의 안전성 확보 조치</h2>
+  <h2>12. 개인정보의 안전성 확보 조치</h2>
   <ul>
     <li>모든 통신은 암호화된 연결(HTTPS)로 이루어집니다.</li>
     <li>감정 기록과 첨부 파일은 본인 계정으로만 접근할 수 있도록 접근 권한을 제한합니다.</li>
     <li>AI 기능은 로그인 인증을 거친 요청만 처리하며, 남용을 막기 위해 이용 횟수를 제한합니다.</li>
   </ul>
 
-  <h2>12. 아동의 개인정보</h2>
+  <h2>13. 아동의 개인정보</h2>
   <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만 아동의 개인정보를 알면서 수집하지 않습니다. 이런 정보가 수집된 사실을 알게 되면 바로 삭제합니다.</p>
 
-  <h2>13. 개인정보 보호책임자 및 문의처</h2>
+  <h2>14. 개인정보 보호책임자 및 문의처</h2>
   <p>개인정보 관련 문의, 불만, 삭제 요청은 아래로 연락해 주세요.</p>
   <p><strong>이메일:</strong> towndev@naver.com</p>
   <p>이 밖에 개인정보 침해에 대한 신고나 상담이 필요하면 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118) 또는 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에 문의할 수 있습니다.</p>
 
-  <h2>14. 개인정보 처리방침의 변경</h2>
+  <h2>15. 개인정보 처리방침의 변경</h2>
   <p>이 방침의 내용이 바뀌면 앱 또는 이 페이지를 통해 알립니다.</p>
 
-  <p>본 개인정보 처리방침은 <strong>2026년 12월 18일</strong>부터 시행됩니다. (이전 버전: 2026년 11월 18일)</p>
+  <p>본 개인정보 처리방침은 <strong>2026년 12월 30일</strong>부터 시행됩니다. (이전 버전: 2026년 12월 18일)</p>
+  <p>바뀐 내용: 계정과 데이터를 삭제하는 방법과 삭제한 뒤 남는 정보, 대략적인 지역 정보, AI 기능에 보낸 내용을 Google이 보관하는 기간을 적었습니다.</p>
 
   <h1 id="en" style="margin-top:72px">HappyWhale: Mood Diary &amp; AI<br>Privacy Policy</h1>
   <p style="text-align:center">Developer: <strong>town studio</strong> · App: HappyWhale: Mood Diary &amp; AI (Happy Whale) · Package <code>com.noticy</code></p>
@@ -230,9 +266,9 @@
     <li><strong>Account:</strong> Google or Apple sign-in identifier, email address, display name and profile photo URL (Google), or the name you choose to share (Apple); nickname and profile image you set.</li>
     <li><strong>Content you enter:</strong> notifications (title, message, image, schedule, time zone, public/private setting); mood entries (mood, date and time, notes up to 1,000 characters, attached photos/videos and thumbnails); voice input for dictation; AI consent, language and notification settings.</li>
     <li><strong>Subscription:</strong> subscription status (product, expiry, renewal), purchase identifiers, and the dates you used the free mood diary. Payments are processed by the Apple App Store or Google Play; we never receive card or other payment details.</li>
-    <li><strong>Automatically collected:</strong> push token (FCM), OS type, an app-generated device ID, AI usage counts (abuse prevention), personalized notification history, weekly/monthly mood reports, and app usage, device information and advertising ID collected through the Google Firebase and Google AdMob SDKs.</li>
+    <li><strong>Automatically collected:</strong> push token (FCM), OS type, an app-generated device ID, AI usage counts (abuse prevention), personalized notification history, weekly/monthly mood reports, and app usage, device information and advertising ID collected through the Google Firebase and Google AdMob SDKs, and your approximate region (such as country and city), which Google Firebase derives from your IP address.</li>
   </ul>
-  <p>We do not collect location, contacts or government ID numbers.</p>
+  <p>We do not collect your precise (GPS) location, contacts or government ID numbers.</p>
 
   <h2>2. How we use information</h2>
   <ul>
@@ -244,10 +280,10 @@
   </ul>
 
   <h2>3. AI processing</h2>
-  <p>Some features use the Google Gemini API (paid service). Mood-related AI features run only if you enable "AI mood journaling" in Settings, and you can turn it off at any time. Your current note, mood and parts of your entries from the last 14 days may be sent to generate replies, AI diaries and reports. Voice recordings are sent for transcription and are not stored afterwards. Attached photos and videos are not used for AI. Under the Gemini API paid services terms, Google does not use this data to improve its products or train its models.</p>
+  <p>Some features use the Google Gemini API (paid service). Mood-related AI features run only if you enable "AI mood journaling" in Settings, and you can turn it off at any time. Your current note, mood and parts of your entries from the last 14 days may be sent to generate replies, AI diaries and reports. Voice recordings are sent for transcription and are not stored on our servers. Attached photos and videos are not used for AI. Google keeps the text and voice sent to the Gemini API, and the results, for 55 days to detect and prevent prohibited use. Under the Gemini API paid services terms, Google does not use this data to improve its products or train its models.</p>
 
   <h2>4. Retention</h2>
-  <p>We keep your information until you delete it or delete your account, then delete it without delay. Deleting an entry or attachment also deletes the linked files. Push tokens are removed on sign-out. Voice originals are discarded right after transcription. Information required by law is kept for the legally required period.</p>
+  <p>We keep your information until you delete it or delete your account, then delete it without delay. What remains after you delete your account is listed in <a href="#delete-account-en">Section 8</a>. Deleting a mood entry, a notification or an attachment also deletes the linked files. Push tokens are removed on sign-out. Voice originals are used only for transcription and are not kept on our servers; Section 3 explains how long Google keeps them. App usage statistics are kept for up to 14 months. Information required by law is kept for the legally required period.</p>
 
   <h2>5. Sharing and processors</h2>
   <p>We do not sell or share your personal information with third parties, except that notifications you mark as public (title, message, image, and your nickname and profile image) are visible to other users, and where required by law. We use these service providers, whose servers may be outside your country: Google LLC (Firebase: authentication, database, storage, functions, push, analytics; AdMob: ads), Google LLC (Gemini API, AI features), Apple Inc. (Sign in with Apple, payments), Google LLC (Google Play payments), and RevenueCat, Inc. (subscription status and purchase restoration). Data is sent over encrypted connections (HTTPS).</p>
@@ -258,22 +294,55 @@
   <h2>7. Your rights</h2>
   <ul>
     <li>View, edit or delete your profile, notifications and mood entries in the App.</li>
-    <li>Settings &gt; Mood data management deletes all mood entries, attachments, AI results, reports, personalization settings, device tokens and notification history at once.</li>
+    <li>Settings &gt; Mood data management deletes all mood entries, attachments, AI results, reports, personalization settings, device tokens and notification history at once. Your account, profile, the notifications you made and your subscription status are kept.</li>
     <li>Turn AI features off in Settings at any time.</li>
-    <li>To delete your account and all data, or to access, correct or restrict processing of your data, email us at the address below.</li>
+    <li>You can delete your account and all data yourself in Settings &gt; Delete account. See <a href="#delete-account-en">Section 8</a>.</li>
+    <li>To access, correct or restrict processing of your data, email us at the address below. We will handle your request without delay after confirming your identity.</li>
     <li>Subscriptions can be managed or cancelled in your Apple ID or Google Play account settings.</li>
   </ul>
 
-  <h2>8. Security</h2>
+  <h2 id="delete-account-en">8. How to delete your account and data</h2>
+  <p>This is how to delete your account and data in <strong>HappyWhale: Mood Diary &amp; AI</strong> by town studio.</p>
+
+  <h3>In the App</h3>
+  <ol>
+    <li>Open the <strong>Settings</strong> tab and tap <strong>Delete account</strong> at the bottom.</li>
+    <li>Read the notice, tap <strong>Delete</strong>, then sign in once more with the Google or Apple account you signed up with to confirm it's you.</li>
+    <li>Your account and data are deleted right away. Deleted information cannot be restored.</li>
+  </ol>
+
+  <h3>If you can't use the App</h3>
+  <p>Email <a href="mailto:towndev@naver.com">towndev@naver.com</a> with the email address of your account. We will delete it without delay after confirming your identity and let you know when it is done.</p>
+
+  <h3>Delete only your mood data and keep your account</h3>
+  <p>Go to <strong>Settings &gt; Mood data management</strong> and tap <strong>Delete all mood-related data</strong>. Section 7 lists what is deleted and what is kept.</p>
+
+  <h3>What is deleted and what remains when you delete your account</h3>
+  <ul>
+    <li><strong>Deleted right away:</strong> your sign-in account (name and email address), profile, mood entries with attached photos and videos, AI results and reports, the notifications you made and their images, subscription status and free-use dates, settings, device tokens and notification history</li>
+    <li><strong>What remains for a limited time:</strong>
+      <ul>
+        <li>Copies in Google's backups: up to 180 days</li>
+        <li>Text and voice sent to AI features, and the results (kept by Google to prevent prohibited use): 55 days from the day they were sent</li>
+        <li>App usage statistics: up to 14 months</li>
+        <li>Account identifiers in server logs: 30 days</li>
+        <li>Purchase records and your account identifier: kept by Apple, Google and RevenueCat (which verifies subscriptions) for the period set by each company's policy and by law. Email us and we will also ask RevenueCat to delete them.</li>
+      </ul>
+    </li>
+  </ul>
+  <p>Deleting your account does not cancel your subscription. Please cancel it separately in the App Store or Google Play subscription settings.</p>
+
+  <h2>9. Security</h2>
   <p>All communication is encrypted (HTTPS). Mood entries and attachments are accessible only to your own account. AI requests require authentication and are rate-limited.</p>
 
-  <h2>9. Children</h2>
+  <h2>10. Children</h2>
   <p>The App is not directed to children under 14, and we do not knowingly collect their personal information. If we learn that we have, we delete it promptly.</p>
 
-  <h2>10. Contact</h2>
+  <h2>11. Contact</h2>
   <p>town studio · Email: <a href="mailto:towndev@naver.com">towndev@naver.com</a></p>
 
-  <h2>11. Changes</h2>
-  <p>We will notify you of changes in the App or on this page. Effective date: December 18, 2026.</p>
+  <h2>12. Changes</h2>
+  <p>We will notify you of changes in the App or on this page. Effective date: December 30, 2026 (previous version: December 18, 2026).</p>
+  <p>What changed: Added how to delete your account and data and what remains afterwards, the approximate region we collect, and how long Google keeps what is sent to AI features.</p>
 </body>
 </html>
